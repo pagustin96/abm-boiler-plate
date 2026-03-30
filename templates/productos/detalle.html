@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ producto.nombre }} - Test Wizard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2>Detalles del Producto</h2>
+                <div>
+                    <a href="{% url 'producto_editar' producto.pk %}" class="btn btn-warning btn-sm">
+                        <i class="bi bi-pencil"></i> Editar
+                    </a>
+                    <a href="{% url 'producto_eliminar' producto.pk %}" class="btn btn-danger btn-sm">
+                        <i class="bi bi-trash"></i> Eliminar
+                    </a>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>ID:</strong></div>
+                    <div class="col-md-9">{{ producto.id }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Nombre:</strong></div>
+                    <div class="col-md-9">{{ producto.nombre }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Descripción:</strong></div>
+                    <div class="col-md-9">{{ producto.descripcion|default:"Sin descripción" }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Precio:</strong></div>
+                    <div class="col-md-9">${{ producto.precio }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Stock:</strong></div>
+                    <div class="col-md-9">{{ producto.stock }} unidades</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Estado:</strong></div>
+                    <div class="col-md-9">
+                        {% if producto.activo %}
+                            <span class="badge bg-success">Activo</span>
+                        {% else %}
+                            <span class="badge bg-secondary">Inactivo</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Fecha de Creación:</strong></div>
+                    <div class="col-md-9">{{ producto.fecha_creacion|date:"d/m/Y H:i" }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-3"><strong>Última Actualización:</strong></div>
+                    <div class="col-md-9">{{ producto.fecha_actualizacion|date:"d/m/Y H:i" }}</div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'producto_lista' %}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver a la lista
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

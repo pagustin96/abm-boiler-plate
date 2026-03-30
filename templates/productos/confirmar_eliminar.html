@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Eliminar Producto - Test Wizard{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card border-danger">
+            <div class="card-header bg-danger text-white">
+                <h2>Confirmar Eliminación</h2>
+            </div>
+            <div class="card-body">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i>
+                    ¿Estás seguro de que deseas eliminar este producto?
+                </div>
+
+                <div class="mb-3">
+                    <strong>Nombre:</strong> {{ producto.nombre }}
+                </div>
+                <div class="mb-3">
+                    <strong>Precio:</strong> ${{ producto.precio }}
+                </div>
+                <div class="mb-3">
+                    <strong>Stock:</strong> {{ producto.stock }} unidades
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'producto_lista' %}" class="btn btn-secondary">
+                            <i class="bi bi-x-circle"></i> Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Eliminar
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
